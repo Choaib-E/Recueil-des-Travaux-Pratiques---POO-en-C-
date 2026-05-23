@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <meta name="description" content="Correction des exercices du TP8 - POO C++">
+    <meta name="author" content="Choaib EL HACHIMI">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>TP8 - Correction des exercices (7 exercices) | POO C++</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 15px; padding-bottom: 80px; }
+        .main-container { max-width: 1400px; margin: 0 auto; background: white; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); overflow: hidden; padding: 20px; animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        .back-button { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 12px 20px; border-radius: 50px; text-decoration: none; margin-bottom: 20px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-weight: 600; font-size: 0.9em; border: none; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.1); width: fit-content; }
+        .back-button:active { transform: scale(0.95); }
+        h1 { text-align: center; color: #333; font-size: 1.8em; margin-bottom: 10px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; word-break: break-word; }
+        .subtitle { text-align: center; color: #666; margin-bottom: 25px; font-size: 0.95em; border-bottom: 2px solid #f0f0f0; padding-bottom: 15px; }
+        .quick-nav { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 15px; padding: 15px; margin-bottom: 20px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+        .quick-nav-title { font-weight: bold; color: #667eea; margin-bottom: 12px; font-size: 0.95em; display: flex; align-items: center; gap: 8px; }
+        .nav-buttons { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; padding-bottom: 5px; }
+        .nav-button { background: white; color: #667eea; border: 2px solid #667eea; padding: 8px 16px; border-radius: 25px; cursor: pointer; transition: all 0.2s ease; font-weight: 600; font-size: 0.85em; white-space: nowrap; flex-shrink: 0; }
+        .nav-button:active { transform: scale(0.95); background: #667eea; color: white; }
+        .filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .filter-btn { background: white; border: 2px solid #667eea; color: #667eea; padding: 8px 16px; border-radius: 25px; cursor: pointer; transition: all 0.2s ease; font-weight: 600; font-size: 0.85em; }
+        .filter-btn:active { transform: scale(0.95); }
+        .filter-btn.active { background: #667eea; color: white; }
+        .exercise-card { background: #f8f9fa; border-radius: 15px; padding: 15px; margin-bottom: 20px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid #e9ecef; }
+        .exercise-card:active { transform: scale(0.99); }
+        .exercise-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 3px solid #667eea; flex-wrap: wrap; gap: 10px; }
+        h4 { font-size: 1.3em; color: #667eea; margin: 0; }
+        .exercise-number { background: #667eea; color: white; padding: 4px 10px; border-radius: 20px; font-size: 0.75em; font-weight: bold; }
+        .container { display: flex; gap: 15px; flex-direction: column; margin-top: 15px; }
+        .image-wrapper { width: 100%; background: white; border-radius: 12px; padding: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease; }
+        .image-wrapper:active { transform: scale(0.98); }
+        .image-label { text-align: center; font-weight: 600; color: #555; margin-bottom: 10px; font-size: 0.9em; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .image { width: 100%; height: auto; border-radius: 8px; display: block; cursor: pointer; transition: opacity 0.2s ease; border: 1px solid #e9ecef; }
+        .image:active { opacity: 0.8; }
+        hr { margin: 15px 0; border: none; height: 2px; background: linear-gradient(to right, transparent, #667eea, #764ba2, #667eea, transparent); }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.95); cursor: pointer; animation: fadeInModal 0.3s ease; }
+        @keyframes fadeInModal { from { opacity: 0; } to { opacity: 1; } }
+        .modal-content { margin: auto; display: block; max-width: 95%; max-height: 85%; width: auto; height: auto; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 8px; object-fit: contain; }
+        .close { position: absolute; top: 15px; right: 20px; color: #f1f1f1; font-size: 35px; font-weight: bold; cursor: pointer; z-index: 1001; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.5); border-radius: 50%; }
+        .close:active { transform: scale(0.9); }
+        .back-to-top { position: fixed; bottom: 20px; right: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; opacity: 0; visibility: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 24px; font-weight: bold; z-index: 100; }
+        .back-to-top.show { opacity: 1; visibility: visible; }
+        .back-to-top:active { transform: scale(0.9); }
+        .progress-bar { position: fixed; top: 0; left: 0; width: 0%; height: 3px; background: linear-gradient(90deg, #667eea, #764ba2); z-index: 1000; transition: width 0.1s ease; }
+        button, .back-button, .nav-button, .filter-btn, .image, .back-to-top { touch-action: manipulation; }
+        .quick-nav::-webkit-scrollbar { height: 4px; }
+        .quick-nav::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        .quick-nav::-webkit-scrollbar-thumb { background: #667eea; border-radius: 10px; }
+        @media (min-width: 768px) { body { padding: 20px; } .main-container { padding: 40px; } h1 { font-size: 2.5em; } .subtitle { font-size: 1.1em; } .container { flex-direction: row; gap: 30px; } .image-wrapper { flex: 1; } h4 { font-size: 1.8em; } }
+        @media (max-width: 480px) { body { padding: 10px; } .main-container { padding: 15px; } .back-button { padding: 10px 16px; font-size: 0.85em; } }
+        @media (max-width: 768px) and (orientation: landscape) { .exercise-card { padding: 12px; } .container { flex-direction: row; gap: 12px; } }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="main-container">
+        <a href="../index.html" class="back-button" aria-label="Retour à l'accueil">← Retour à l'accueil</a>
+        <h1>📚 Correction du TP8</h1>
+        <div class="subtitle">7 exercices pratiques</div>
+        <div class="quick-nav">
+            <div class="quick-nav-title">🚀 Navigation rapide</div>
+            <div class="nav-buttons" id="quickNav"></div>
+        </div>
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Tous</button>
+            <button class="filter-btn" data-filter="even">Pairs</button>
+            <button class="filter-btn" data-filter="odd">Impairs</button>
+        </div>
+        <div id="exercises-container"></div>
+    </div>
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close" aria-label="Fermer">&times;</span>
+        <img class="modal-content" id="modalImage" alt="Image agrandie">
+    </div>
+    <div class="back-to-top" onclick="scrollToTop()" aria-label="Retour en haut de page">↑</div>
+    <script>
+        const exercises = [
+            { num: 1, code: "exercice1.png", result: "resultat1.png" },
+            { num: 2, code: "exercice2.png", result: "resultat2.png" },
+            { num: 3, code: "exercice3.png", result: "resultat3.png" },
+            { num: 4, code: "exercice4.png", result: "resultat4.png" },
+            { num: 5, code: "exercice5.png", result: "resultat5.png" },
+            { num: 6, code: "exercice6.png", result: "resultat6.png" },
+            { num: 7, code: "exercice7.png", result: "resultat7.png" }
+        ];
+        const TOTAL = exercises.length;
+        let touchStartY = 0;
+
+        function generateQuickNav() {
+            const navContainer = document.getElementById('quickNav');
+            navContainer.innerHTML = '';
+            exercises.forEach(ex => {
+                const btn = document.createElement('button');
+                btn.className = 'nav-button';
+                btn.textContent = `${ex.num}`;
+                btn.setAttribute('aria-label', `Aller à l'exercice ${ex.num}`);
+                btn.onclick = () => scrollToExercise(ex.num);
+                navContainer.appendChild(btn);
+            });
+        }
+
+        function scrollToExercise(num) {
+            const el = document.querySelector(`.exercise-card[data-exercise="${num}"]`);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                el.style.transition = 'all 0.3s ease';
+                el.style.borderColor = '#764ba2';
+                el.style.boxShadow = '0 0 20px rgba(118, 75, 162, 0.3)';
+                setTimeout(() => { el.style.borderColor = ''; el.style.boxShadow = ''; }, 2000);
+            }
+        }
+
+        function generateExercises(filter = 'all') {
+            const container = document.getElementById('exercises-container');
+            container.innerHTML = '';
+            let filtered = exercises;
+            if (filter === 'even') filtered = exercises.filter(ex => ex.num % 2 === 0);
+            else if (filter === 'odd') filtered = exercises.filter(ex => ex.num % 2 !== 0);
+            const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23f8f9fa'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='%23666' font-family='Arial'%3E%F0%9F%93%B1 Image non disponible%3C/text%3E%3C/svg%3E";
+            filtered.forEach((ex, index) => {
+                const card = document.createElement('div');
+                card.className = 'exercise-card';
+                card.setAttribute('data-exercise', ex.num);
+                card.innerHTML = `
+                    <div class="exercise-header">
+                        <h4>📝 Exercice ${ex.num}</h4>
+                        <div class="exercise-number">${ex.num}/${TOTAL}</div>
+                    </div>
+                    <div class="container">
+                        <div class="image-wrapper">
+                            <div class="image-label"><span>📋</span> Code source</div>
+                            <img src="${ex.code}" class="image" alt="Code de l'exercice ${ex.num}" onclick="openModal(this.src)" onerror="this.src='${placeholder}'">
+                        </div>
+                        <div class="image-wrapper">
+                            <div class="image-label"><span>✅</span> Résultat</div>
+                            <img src="${ex.result}" class="image" alt="Résultat de l'exercice ${ex.num}" onclick="openModal(this.src)" onerror="this.src='${placeholder}'">
+                        </div>
+                    </div>
+                    ${index < filtered.length - 1 ? '<hr>' : ''}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function setupFilters() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    generateExercises(btn.dataset.filter);
+                });
+            });
+        }
+
+        function openModal(imgSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            if (modal && modalImg) { modal.style.display = "block"; modalImg.src = imgSrc; document.body.style.overflow = 'hidden'; }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            if (modal) { modal.style.display = "none"; document.body.style.overflow = 'auto'; }
+        }
+
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+        function updateProgressBar() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progressBar = document.getElementById('progressBar');
+            if (progressBar) progressBar.style.width = ((winScroll / height) * 100) + '%';
+        }
+
+        function handleScroll() {
+            const btn = document.querySelector('.back-to-top');
+            if (btn) { window.pageYOffset > 300 ? btn.classList.add('show') : btn.classList.remove('show'); }
+            updateProgressBar();
+        }
+
+        function setupSwipeToClose() {
+            let startX = 0;
+            const modal = document.getElementById('imageModal');
+            modal.addEventListener('touchstart', e => { startX = e.changedTouches[0].screenX; });
+            modal.addEventListener('touchend', e => { if (Math.abs(e.changedTouches[0].screenX - startX) > 50) closeModal(); });
+        }
+
+        function init() {
+            generateQuickNav();
+            generateExercises('all');
+            setupFilters();
+            setupSwipeToClose();
+            window.addEventListener('scroll', handleScroll);
+            window.addEventListener('touchmove', handleScroll);
+            document.addEventListener('keydown', e => { if (e.key === "Escape") closeModal(); });
+            const modalImg = document.getElementById('modalImage');
+            if (modalImg) { modalImg.addEventListener('click', e => e.stopPropagation()); modalImg.addEventListener('touchstart', e => e.stopPropagation()); }
+        }
+
+        document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
+    </script>
+</body>
+</html>

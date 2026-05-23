@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <meta name="description" content="Correction des exercices du TD1 - Algorithmique et programmation">
+    <meta name="author" content="Enseignant">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>TP2 - Correction des exercices (9 exercices) | Algorithmique</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 15px;
+            padding-bottom: 80px;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            padding: 20px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Style pour le bouton de retour - Version mobile friendly */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            margin-bottom: 20px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 600;
+            font-size: 0.9em;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            width: fit-content;
+        }
+
+        .back-button:active {
+            transform: scale(0.95);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            word-break: break-word;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 0.95em;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+            word-break: break-word;
+        }
+
+        /* Navigation rapide - Version mobile */
+        .quick-nav {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+        }
+
+        .quick-nav-title {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .nav-button {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            font-size: 0.85em;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .nav-button:active {
+            transform: scale(0.95);
+            background: #667eea;
+            color: white;
+        }
+
+        /* Filtres - Version mobile */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            font-size: 0.85em;
+            flex: 0 1 auto;
+        }
+
+        .filter-btn:active {
+            transform: scale(0.95);
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Exercice card - Version mobile optimisée */
+        .exercise-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #e9ecef;
+        }
+
+        .exercise-card:active {
+            transform: scale(0.99);
+        }
+
+        .exercise-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        h4 {
+            font-size: 1.3em;
+            color: #667eea;
+            margin: 0;
+        }
+
+        .exercise-number {
+            background: #667eea;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            gap: 15px;
+            flex-direction: column;
+            margin-top: 15px;
+        }
+
+        .image-wrapper {
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+        }
+
+        .image-wrapper:active {
+            transform: scale(0.98);
+        }
+
+        .image-label {
+            text-align: center;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        .image:active {
+            opacity: 0.8;
+        }
+
+        /* Style pour les résultats multiples */
+        .results-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .result-item {
+            width: 100%;
+        }
+
+        .result-title {
+            font-size: 0.8em;
+            color: #888;
+            margin-bottom: 8px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        hr {
+            margin: 15px 0;
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #667eea, #764ba2, #667eea, transparent);
+        }
+
+        /* Modal pour afficher les images en grand - Version mobile */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.95);
+            cursor: pointer;
+            animation: fadeInModal 0.3s ease;
+        }
+
+        @keyframes fadeInModal {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 95%;
+            max-height: 85%;
+            width: auto;
+            height: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 8px;
+            object-fit: contain;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #f1f1f1;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            z-index: 1001;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.5);
+            border-radius: 50%;
+        }
+
+        .close:active {
+            transform: scale(0.9);
+        }
+
+        /* Bouton retour haut de page - Version mobile */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            opacity: 0;
+            visibility: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            font-size: 24px;
+            font-weight: bold;
+            z-index: 100;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:active {
+            transform: scale(0.9);
+        }
+
+        /* Barre de progression */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            z-index: 1000;
+            transition: width 0.1s ease;
+        }
+
+        /* Améliorations tactiles */
+        button, 
+        .back-button, 
+        .nav-button, 
+        .filter-btn,
+        .image,
+        .back-to-top {
+            touch-action: manipulation;
+        }
+
+        /* Scrollbar personnalisée pour mobile */
+        .quick-nav::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .quick-nav::-webkit-scrollbar-track {
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+
+        .quick-nav::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+
+        /* Media queries pour différentes tailles d'écran */
+        @media (min-width: 768px) {
+            body {
+                padding: 20px;
+            }
+            
+            .main-container {
+                padding: 40px;
+            }
+            
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            .subtitle {
+                font-size: 1.1em;
+            }
+            
+            .container {
+                flex-direction: row;
+                gap: 30px;
+            }
+            
+            .image-wrapper {
+                flex: 1;
+            }
+            
+            h4 {
+                font-size: 1.8em;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .main-container {
+                padding: 40px;
+            }
+            
+            .exercise-card {
+                padding: 25px;
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .main-container {
+                padding: 15px;
+            }
+            
+            .back-button {
+                padding: 10px 16px;
+                font-size: 0.85em;
+            }
+        }
+
+        /* Orientation paysage sur mobile */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .exercise-card {
+                padding: 12px;
+            }
+            
+            .container {
+                flex-direction: row;
+                gap: 12px;
+            }
+        }
+
+        /* Éviter le zoom sur les inputs (si présents) */
+        input, select, textarea {
+            font-size: 16px;
+        }
+
+        /* Messages d'accessibilité */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="main-container">
+        <!-- Bouton de retour à la page principale -->
+        <a href="../index.html" class="back-button" aria-label="Retour à l'accueil">
+            ← Retour à l'accueil
+        </a>
+        
+        <h1>📚 Correction du TP3</h1>
+        <div class="subtitle">
+             9 exercices pratiques
+        </div>
+
+        <!-- Navigation rapide -->
+        <div class="quick-nav">
+            <div class="quick-nav-title">
+                🚀 Navigation rapide
+            </div>
+            <div class="nav-buttons" id="quickNav"></div>
+        </div>
+
+        <!-- Filtres -->
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Tous</button>
+            <button class="filter-btn" data-filter="even">Pairs</button>
+            <button class="filter-btn" data-filter="odd">Impairs</button>
+        </div>
+
+        <!-- Les exercices seront générés dynamiquement -->
+        <div id="exercises-container"></div>
+    </div>
+
+    <!-- Modal pour agrandir les images -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close" aria-label="Fermer">&times;</span>
+        <img class="modal-content" id="modalImage" alt="Image agrandie">
+    </div>
+
+    <!-- Bouton retour haut de page -->
+    <div class="back-to-top" onclick="scrollToTop()" aria-label="Retour en haut de page">
+        ↑
+    </div>
+
+    <script>
+        // 9 exercices uniquement
+        const exercises = [
+            { num: 1, code: "exercice1.png", results: ["resultat1.png"] },
+            { num: 2, code: "exercice2.png", results: ["resultat2.png"] },
+            { num: 3, code: "exercice3.png", results: ["resultat3.png"] },
+            { num: 4, code: "exercice4.png", results: ["resultat4.png"] },
+            { num: 5, code: "exercice5.png", results: ["resultat5.png"] },
+            { num: 6, code: "exercice6.png", results: ["resultat6.png"] },
+            { num: 7, code: "exercice7.png", results: ["resultat7.png"] },
+            { num: 8, code: "exercice8.png", results: ["resultat8.png"] },
+            { num: 9, code: "exercice9.png", results: ["resultat9.png"] }
+        ];
+
+        let currentFilter = 'all';
+        let touchStartY = 0;
+
+        // Générer la navigation rapide
+        function generateQuickNav() {
+            const navContainer = document.getElementById('quickNav');
+            navContainer.innerHTML = '';
+            exercises.forEach(exercise => {
+                const btn = document.createElement('button');
+                btn.className = 'nav-button';
+                btn.textContent = `${exercise.num}`;
+                btn.setAttribute('aria-label', `Aller à l'exercice ${exercise.num}`);
+                btn.onclick = () => scrollToExercise(exercise.num);
+                navContainer.appendChild(btn);
+            });
+        }
+
+        // Scroll vers un exercice spécifique
+        function scrollToExercise(num) {
+            const exerciseElement = document.querySelector(`.exercise-card[data-exercise="${num}"]`);
+            if (exerciseElement) {
+                exerciseElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                exerciseElement.style.transition = 'all 0.3s ease';
+                exerciseElement.style.borderColor = '#764ba2';
+                exerciseElement.style.boxShadow = '0 0 20px rgba(118, 75, 162, 0.3)';
+                setTimeout(() => {
+                    exerciseElement.style.borderColor = '';
+                    exerciseElement.style.boxShadow = '';
+                }, 2000);
+            }
+        }
+
+        // Générer le HTML pour les résultats (supporte plusieurs images)
+        function generateResultsHTML(results, exerciseNum) {
+            if (results.length === 1) {
+                return `
+                    <div class="image-wrapper">
+                        <div class="image-label">
+                            <span>✅</span> Résultat
+                        </div>
+                        <img src="${results[0]}" 
+                             class="image" 
+                             alt="Résultat de l'exercice ${exerciseNum}" 
+                             onclick="openModal(this.src)"
+                             ontouchstart="handleTouchStart(event)"
+                             onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'400\\' height=\\'300\\' viewBox=\\'0 0 400 300\\'%3E%3Crect width=\\'400\\' height=\\'300\\' fill=\\'%23f8f9fa\\'/%3E%3Ctext x=\\'50%25\\' y=\\'50%25\\' text-anchor=\\'middle\\' dy=\\'.3em\\' fill=\\'%23666\\' font-family=\\'Arial\\'%3E📱 Image non disponible%3C/text%3E%3C/svg%3E'">
+                    </div>
+                `;
+            } else {
+                let resultsHTML = `
+                    <div class="image-wrapper">
+                        <div class="image-label">
+                            <span>✅</span> Résultats (${results.length} images)
+                        </div>
+                        <div class="results-container">
+                `;
+                
+                results.forEach((result, idx) => {
+                    resultsHTML += `
+                        <div class="result-item">
+                            <div class="result-title">Partie ${idx + 1}</div>
+                            <img src="${result}" 
+                                 class="image" 
+                                 alt="Résultat ${idx + 1} de l'exercice ${exerciseNum}" 
+                                 onclick="openModal(this.src)"
+                                 ontouchstart="handleTouchStart(event)"
+                                 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'400\\' height=\\'300\\' viewBox=\\'0 0 400 300\\'%3E%3Crect width=\\'400\\' height=\\'300\\' fill=\\'%23f8f9fa\\'/%3E%3Ctext x=\\'50%25\\' y=\\'50%25\\' text-anchor=\\'middle\\' dy=\\'.3em\\' fill=\\'%23666\\' font-family=\\'Arial\\'%3E📱 Image non disponible%3C/text%3E%3C/svg%3E'">
+                        </div>
+                    `;
+                });
+                
+                resultsHTML += `
+                        </div>
+                    </div>
+                `;
+                
+                return resultsHTML;
+            }
+        }
+
+        // Générer dynamiquement les exercices
+        function generateExercises(filter = 'all') {
+            const container = document.getElementById('exercises-container');
+            container.innerHTML = '';
+            
+            let filteredExercises = exercises;
+            if (filter === 'even') {
+                filteredExercises = exercises.filter(ex => ex.num % 2 === 0);
+            } else if (filter === 'odd') {
+                filteredExercises = exercises.filter(ex => ex.num % 2 !== 0);
+            }
+            
+            filteredExercises.forEach((exercise, index) => {
+                const exerciseCard = document.createElement('div');
+                exerciseCard.className = 'exercise-card';
+                exerciseCard.setAttribute('data-exercise', exercise.num);
+                
+                const resultsHTML = generateResultsHTML(exercise.results, exercise.num);
+                
+                exerciseCard.innerHTML = `
+                    <div class="exercise-header">
+                        <h4>📝 Exercice ${exercise.num}</h4>
+                        <div class="exercise-number">${exercise.num}/9</div>
+                    </div>
+                    <div class="container">
+                        <div class="image-wrapper">
+                            <div class="image-label">
+                                <span>📋</span> Code source
+                            </div>
+                            <img src="${exercise.code}" 
+                                 class="image" 
+                                 alt="Code de l'exercice ${exercise.num}" 
+                                 onclick="openModal(this.src)"
+                                 ontouchstart="handleTouchStart(event)"
+                                 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'400\\' height=\\'300\\' viewBox=\\'0 0 400 300\\'%3E%3Crect width=\\'400\\' height=\\'300\\' fill=\\'%23f8f9fa\\'/%3E%3Ctext x=\\'50%25\\' y=\\'50%25\\' text-anchor=\\'middle\\' dy=\\'.3em\\' fill=\\'%23666\\' font-family=\\'Arial\\'%3E📱 Image non disponible%3C/text%3E%3C/svg%3E'">
+                        </div>
+                        ${resultsHTML}
+                    </div>
+                    ${index < filteredExercises.length - 1 ? '<hr>' : ''}
+                `;
+                
+                container.appendChild(exerciseCard);
+            });
+        }
+
+        // Mettre à jour les filtres
+        function setupFilters() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.dataset.filter;
+                    generateExercises(currentFilter);
+                });
+                btn.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    btn.click();
+                });
+            });
+        }
+
+        // Fonction pour ouvrir le modal
+        function openModal(imgSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            if (modal && modalImg) {
+                modal.style.display = "block";
+                modalImg.src = imgSrc;
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Gestion du touch start pour éviter les conflits
+        function handleTouchStart(event) {
+            touchStartY = event.touches[0].clientY;
+        }
+
+        // Fonction pour fermer le modal
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            if (modal) {
+                modal.style.display = "none";
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Fonction pour remonter en haut de page
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Barre de progression
+        function updateProgressBar() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            const progressBar = document.getElementById('progressBar');
+            if (progressBar) {
+                progressBar.style.width = scrolled + '%';
+            }
+        }
+
+        // Gestion de l'affichage du bouton retour haut de page
+        function handleScroll() {
+            const backToTop = document.querySelector('.back-to-top');
+            if (backToTop) {
+                if (window.pageYOffset > 300) {
+                    backToTop.classList.add('show');
+                } else {
+                    backToTop.classList.remove('show');
+                }
+            }
+            updateProgressBar();
+        }
+
+        // Détection du swipe pour fermer le modal
+        function setupSwipeToClose() {
+            let touchStartX = 0;
+            const modal = document.getElementById('imageModal');
+            
+            modal.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+            
+            modal.addEventListener('touchend', (e) => {
+                const touchEndX = e.changedTouches[0].screenX;
+                if (Math.abs(touchEndX - touchStartX) > 50) {
+                    closeModal();
+                }
+            });
+        }
+
+        // Initialisation
+        function init() {
+            generateQuickNav();
+            generateExercises('all');
+            setupFilters();
+            setupSwipeToClose();
+            
+            window.addEventListener('scroll', handleScroll);
+            window.addEventListener('touchmove', handleScroll);
+            
+            document.addEventListener('keydown', function(event) {
+                if (event.key === "Escape") {
+                    closeModal();
+                }
+            });
+            
+            const modalImage = document.getElementById('modalImage');
+            if (modalImage) {
+                modalImage.addEventListener('click', function(event) {
+                    event.stopPropagation();
+                });
+                modalImage.addEventListener('touchstart', function(event) {
+                    event.stopPropagation();
+                });
+            }
+        }
+
+        // Démarrer l'application
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
